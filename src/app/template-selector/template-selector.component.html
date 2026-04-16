@@ -1,0 +1,6 @@
+<div class="template-selector">
+  <span>Select template:</span>
+  <button mat-stroked-button *ngFor="let template of templates" [color]="activeTemplate === template ? 'primary' : undefined" type="button" (click)="selectTemplate(template)">
+    {{ template | titlecase }}
+  </button>
+</div>

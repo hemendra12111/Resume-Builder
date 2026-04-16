@@ -1,0 +1,101 @@
+<!-- Professional FANG-Style Resume Template -->
+<div class="professional-resume" [ngClass]="'template-' + templateType">
+  <!-- Header: Personal Info -->
+  <div class="resume-header">
+    <div class="name-section">
+      <div class="header-content">
+        <div class="profile-image-container" *ngIf="resumeData.personal.profileImage">
+          <img [src]="resumeData.personal.profileImage" alt="Profile photo" class="profile-photo" />
+        </div>
+        <div class="name-contact-section">
+          <h1 class="full-name">{{ resumeData.personal.name || 'Your Name' }}</h1>
+          <div class="contact-info">
+            <span *ngIf="resumeData.personal.email" class="contact-item">
+              <span class="icon">✉</span>{{ resumeData.personal.email }}
+            </span>
+            <span *ngIf="resumeData.personal.phone" class="contact-item">
+              <span class="icon">☎</span>{{ resumeData.personal.phone }}
+            </span>
+            <a *ngIf="resumeData.personal.linkedin" [href]="resumeData.personal.linkedin" target="_blank" class="contact-item">
+              <span class="icon">in</span>LinkedIn
+            </a>
+            <a *ngIf="resumeData.personal.github" [href]="resumeData.personal.github" target="_blank" class="contact-item">
+              <span class="icon">⚙</span>GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary/Objective Section -->
+  <div class="resume-section" *ngIf="resumeData.summary">
+    <h2 class="section-header">PROFESSIONAL SUMMARY</h2>
+    <div class="section-content">
+      <p class="summary-text">{{ resumeData.summary }}</p>
+    </div>
+  </div>
+
+  <!-- Experience Section -->
+  <div class="resume-section" *ngIf="resumeData.experience && resumeData.experience.length > 0">
+    <h2 class="section-header">EXPERIENCE</h2>
+    <div class="section-content">
+      <div class="experience-entry" *ngFor="let exp of resumeData.experience; let last = last">
+        <div class="entry-header">
+          <div class="company-role">
+            <h3 class="job-title">{{ exp.role || 'Position Title' }}</h3>
+            <p class="company-name">{{ exp.company || 'Company Name' }}</p>
+          </div>
+          <div class="entry-dates">
+            <span class="date-range">{{ formatDateRange(exp.startDate, exp.endDate) }}</span>
+          </div>
+        </div>
+        <p class="job-description">{{ exp.description }}</p>
+        <div *ngIf="!last" class="entry-divider"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Section -->
+  <div class="resume-section" *ngIf="resumeData.education && resumeData.education.length > 0">
+    <h2 class="section-header">EDUCATION</h2>
+    <div class="section-content">
+      <div class="education-entry" *ngFor="let edu of resumeData.education; let last = last">
+        <div class="entry-header">
+          <div class="school-info">
+            <h3 class="degree">{{ edu.degree || 'Degree' }} in {{ edu.field }}</h3>
+            <p class="school-name">{{ edu.school || 'School Name' }}</p>
+          </div>
+          <div class="entry-dates">
+            <span class="date-range">{{ edu.startYear }} – {{ edu.endYear }}</span>
+          </div>
+        </div>
+        <p class="education-details">{{ edu.details }}</p>
+        <div *ngIf="!last" class="entry-divider"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="resume-section" *ngIf="resumeData.skills && resumeData.skills.length > 0">
+    <h2 class="section-header">TECHNICAL SKILLS</h2>
+    <div class="section-content skills-grid">
+      <span class="skill-badge" *ngFor="let skill of resumeData.skills">{{ skill }}</span>
+    </div>
+  </div>
+
+  <!-- Projects Section -->
+  <div class="resume-section" *ngIf="resumeData.projects && resumeData.projects.length > 0">
+    <h2 class="section-header">PROJECTS</h2>
+    <div class="section-content">
+      <div class="project-entry" *ngFor="let project of resumeData.projects; let last = last">
+        <div class="project-header">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <a *ngIf="project.link" [href]="project.link" target="_blank" class="project-link">View Project →</a>
+        </div>
+        <p class="project-description">{{ project.description }}</p>
+        <div *ngIf="!last" class="entry-divider"></div>
+      </div>
+    </div>
+  </div>
+</div>

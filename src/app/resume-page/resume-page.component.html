@@ -1,0 +1,17 @@
+<div class="resume-page">
+  <mat-toolbar color="primary" class="top-toolbar">
+    <span>Resume Builder</span>
+    <span class="spacer"></span>
+    <button mat-raised-button color="accent" (click)="openPreviewModal()">
+      <mat-icon>preview</mat-icon>
+      Preview & Download
+    </button>
+  </mat-toolbar>
+
+  <div class="page-grid">
+    <mat-card class="form-card">
+      <h2>Build your resume</h2>
+      <app-resume-form></app-resume-form>
+    </mat-card>
+  </div>
+</div>

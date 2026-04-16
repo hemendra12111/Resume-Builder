@@ -1,0 +1,61 @@
+.resume-page {
+  min-height: 100vh;
+  background: #f3f5f8;
+  padding: 1rem;
+}
+
+.top-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 700px);
+  gap: 1rem;
+  margin: 0 auto;
+}
+
+.form-card {
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .resume-page {
+    padding: 0.5rem;
+  }
+
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 1rem;
+  }
+
+  .top-toolbar {
+    mat-icon {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+}

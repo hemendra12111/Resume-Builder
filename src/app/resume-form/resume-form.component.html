@@ -1,0 +1,203 @@
+<form [formGroup]="resumeForm" class="resume-form">
+  <mat-horizontal-stepper linear>
+    <!-- Step 1: Personal Details -->
+    <mat-step [stepControl]="personalFormGroup">
+      <ng-template matStepLabel>Personal Details</ng-template>
+      <div formGroupName="personal" class="step-content">
+        <!-- Profile Image Upload -->
+        <div class="image-upload-section">
+          <div class="image-preview-container">
+            <div class="image-preview" *ngIf="getImagePreview(); else noImage">
+              <img [src]="getImagePreview()" alt="Profile preview" class="profile-image" />
+              <button mat-icon-button color="warn" (click)="removeImage()" class="remove-image-btn">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+            <ng-template #noImage>
+              <div class="no-image-placeholder">
+                <mat-icon class="placeholder-icon">account_circle</mat-icon>
+                <p>No image selected</p>
+              </div>
+            </ng-template>
+          </div>
+          <div class="image-upload-controls">
+            <input
+              type="file"
+              accept="image/*"
+              (change)="onImageSelected($event)"
+              #fileInput
+              style="display: none;"
+            />
+            <button mat-stroked-button type="button" (click)="fileInput.click()">
+              <mat-icon>cloud_upload</mat-icon>
+              Upload Photo
+            </button>
+            <p class="upload-hint">Max 5MB, JPG/PNG recommended</p>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" placeholder="Jane Doe" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" placeholder="jane.doe@example.com" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="phone" placeholder="(123) 456-7890" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>LinkedIn URL</mat-label>
+          <input matInput formControlName="linkedin" placeholder="https://linkedin.com/in/example" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>GitHub URL</mat-label>
+          <input matInput formControlName="github" placeholder="https://github.com/example" />
+        </mat-form-field>
+      </div>
+      <div class="step-actions">
+        <button mat-flat-button color="primary" matStepperNext>Next</button>
+      </div>
+    </mat-step>
+
+  <mat-step [stepControl]="educationControls">
+    <div class="step-content" formArrayName="education">
+      <div class="item-group" *ngFor="let education of educationControls.controls; let i = index" [formGroupName]="i">
+        <div class="item-row">
+          <mat-form-field appearance="outline">
+            <mat-label>School</mat-label>
+            <input matInput formControlName="school" />
+          </mat-form-field>
+          <button mat-icon-button color="warn" type="button" (click)="removeEducation(i)" [disabled]="educationControls.length === 1">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Degree</mat-label>
+          <input matInput formControlName="degree" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Field of study</mat-label>
+          <input matInput formControlName="field" />
+        </mat-form-field>
+        <div class="item-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Start year</mat-label>
+            <input matInput formControlName="startYear" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>End year</mat-label>
+            <input matInput formControlName="endYear" />
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="details" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+      <button mat-stroked-button color="primary" type="button" (click)="addEducation()">Add education</button>
+    </div>
+    <div class="step-actions">
+      <button mat-flat-button matStepperPrevious>Back</button>
+      <button mat-flat-button color="primary" matStepperNext>Next</button>
+    </div>
+  </mat-step>
+
+  <mat-step [stepControl]="experienceControls">
+    <div class="step-content" formArrayName="experience">
+      <div class="item-group" *ngFor="let experience of experienceControls.controls; let i = index" [formGroupName]="i">
+        <div class="item-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Company</mat-label>
+            <input matInput formControlName="company" />
+          </mat-form-field>
+          <button mat-icon-button color="warn" type="button" (click)="removeExperience(i)" [disabled]="experienceControls.length === 1">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <input matInput formControlName="role" />
+        </mat-form-field>
+        <div class="item-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Start date</mat-label>
+            <input matInput formControlName="startDate" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>End date</mat-label>
+            <input matInput formControlName="endDate" />
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="3"></textarea>
+        </mat-form-field>
+      </div>
+      <button mat-stroked-button color="primary" type="button" (click)="addExperience()">Add experience</button>
+    </div>
+    <div class="step-actions">
+      <button mat-flat-button matStepperPrevious>Back</button>
+      <button mat-flat-button color="primary" matStepperNext>Next</button>
+    </div>
+  </mat-step>
+
+  <mat-step>
+    <div class="step-content">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Skills</mat-label>
+        <textarea matInput formControlName="skills" placeholder="Separate skills with commas"></textarea>
+      </mat-form-field>
+      <div formArrayName="projects">
+        <div class="item-group" *ngFor="let project of projectsControls.controls; let i = index" [formGroupName]="i">
+          <div class="item-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Project title</mat-label>
+              <input matInput formControlName="title" />
+            </mat-form-field>
+            <button mat-icon-button color="warn" type="button" (click)="removeProject(i)" [disabled]="projectsControls.length === 1">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="3"></textarea>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Project link</mat-label>
+            <input matInput formControlName="link" />
+          </mat-form-field>
+        </div>
+      </div>
+      <button mat-stroked-button color="primary" type="button" (click)="addProject()">Add project</button>
+    </div>
+    <div class="step-actions">
+      <button mat-flat-button matStepperPrevious>Back</button>
+      <button mat-flat-button color="primary" matStepperNext>Next</button>
+    </div>
+  </mat-step>
+
+  <mat-step>
+    <div class="step-content">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Summary / Objective</mat-label>
+        <textarea matInput formControlName="summary" rows="5" placeholder="Write a concise resume summary or objective"></textarea>
+      </mat-form-field>
+      <div class="final-copy">
+        <h3>Review</h3>
+        <p>Your information is captured live for the preview and PDF export.</p>
+      </div>
+    </div>
+    <div class="step-actions">
+      <button mat-flat-button matStepperPrevious>Back</button>
+      <button mat-flat-button color="primary" type="button" (click)="saveToService()">Finish</button>
+    </div>
+  </mat-step>
+  </mat-horizontal-stepper>
+</form>
